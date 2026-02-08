@@ -1,0 +1,51 @@
+# GPT-4 Preference Annotation Pipeline Configuration
+# ===================================================
+
+# OpenAI API settings
+openai:
+  model: "gpt-4-0613"
+  temperature: 0
+  max_tokens_critique: 1024
+  max_tokens_preference: 500
+  max_tokens_score_fix: 1
+  top_p: 0.6
+  presence_penalty: 0
+  frequency_penalty: 0
+  max_retries: 10
+
+# Data settings
+data:
+  # Instruction subsets to process
+  subsets:
+    - sharegpt
+    - flan
+    - evol_instruct
+    - ultrachat
+    - truthful_qa
+    - false_qa
+  # Input directory containing completion JSON files
+  input_dir: "completion_data"
+  # Output directory for annotated results
+  output_dir: "annotation"
+  # HuggingFace dataset ID (for score validation step)
+  hf_dataset: "openbmb/UltraFeedback"
+
+# Annotation settings
+annotation:
+  # Number of random orderings per aspect in preference annotation
+  shuffle_num: 1
+  # Aspects to evaluate in fine-grained preference annotation
+  aspects:
+    - instruction_following
+    - honesty
+    - truthfulness
+    - helpfulness
+
+# Score validation settings
+score_validation:
+  # Threshold below which score=10 is flipped to 1
+  flip_threshold: 2
+  # Threshold below which score=10 triggers re-annotation
+  reannotate_threshold: 4
+  # Output path for corrected dataset
+  output_path: "UltraFeedback"
